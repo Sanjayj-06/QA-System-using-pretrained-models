@@ -38,11 +38,19 @@ function App() {
     boot();
   }, []);
 
-  useEffect(() => {
-    if (selectedDemo) {
-      setQuestion(selectedDemo);
+  const handleDemoChange = (value) => {
+    setSelectedDemo(value);
+    if (value) {
+      setQuestion(value);
     }
-  }, [selectedDemo]);
+  };
+
+  const handleQuestionChange = (value) => {
+    setQuestion(value);
+    if (selectedDemo && value !== selectedDemo) {
+      setSelectedDemo("");
+    }
+  };
 
   const runPipeline = async () => {
     if (!question.trim()) {
@@ -129,18 +137,28 @@ function App() {
           <h2>Customize</h2>
 
           <label>
-            Demo query
+            Default demo question
             <select
               value={selectedDemo}
-              onChange={(e) => setSelectedDemo(e.target.value)}
+              onChange={(e) => handleDemoChange(e.target.value)}
             >
-              <option value="">Custom</option>
+              <option value="">Select a default question</option>
               {demos.map((d) => (
                 <option key={d} value={d}>
                   {d}
                 </option>
               ))}
             </select>
+          </label>
+
+          <label>
+            Or type your own question
+            <input
+              type="text"
+              value={question}
+              onChange={(e) => handleQuestionChange(e.target.value)}
+              placeholder="Type your question here"
+            />
           </label>
 
           <label>
@@ -212,11 +230,11 @@ function App() {
             </div>
 
             <label>
-              Ask a question
+              Ask a question (editable)
               <input
                 type="text"
                 value={question}
-                onChange={(e) => setQuestion(e.target.value)}
+                onChange={(e) => handleQuestionChange(e.target.value)}
                 placeholder="What is the minimum attendance required for exams?"
               />
             </label>
